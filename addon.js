@@ -31,38 +31,10 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
             posterShape: "landscape"
           },
           {
-            id: "pirveli",
-            name: "TV Pirveli",
-            type: "tv",
-            poster: "https://i.imgur.com/cGHsM1x.png", // TV Pirveli-ის ლოგო
-            posterShape: "landscape"
-          },
-          {
-            id: "kavkasia",
-            name: "Kavkasia TV",
-            type: "tv",
-            poster: "https://i.imgur.com/Z5b7w7K.png", // Kavkasia TV-ის ლოგო
-            posterShape: "landscape"
-          },
-          {
-            id: "euronewsgeorgia",
-            name: "Euronews Georgia",
-            type: "tv",
-            poster: "https://i.imgur.com/VNJ4soR.png", // Euronews Georgia-ის ლოგო
-            posterShape: "landscape"
-          },
-          {
             id: "1tv", // ID შეცვლილია "1TV"-დან "1tv"-ზე, რათა მცირე ასოებით იყოს
             name: "1TV",
             type: "tv",
             poster: "https://i.imgur.com/FSkYLPK.png", // 1TV-ის ლოგო
-            posterShape: "landscape"
-          },
-          {
-            id: "silkuniversal",
-            name: "Silk Universal",
-            type: "tv",
-            poster: "https://i.imgur.com/z0XHsPE.png", // Silk Universal-ის ლოგო
             posterShape: "landscape"
           }
         ]
@@ -87,11 +59,7 @@ builder.defineStreamHandler(async ({ id, type }) => { // type პარამე
     // TV არხების სტრიმები
     if (type === "tv") { // დარწმუნება, რომ TV ტიპის მოთხოვნაა
       streams.formula = [{ title: "Formula TV Live", url: "https://tv.cdn.xsg.ge/c4635/TVFormula/index.m3u8" }];
-      streams.pirveli = [{ title: "TV Pirveli Live", url: "http://dvrfl05.bozztv.com/gin-tvpirveli/index.m3u8" }];
-      streams.kavkasia = [{ title: "Kavkasia TV Live", url: "http://dvrfl05.bozztv.com/gin-kavkasia/index.m3u8" }];
-      streams.euronewsgeorgia = [{ title: "Euronews Georgia Live", url: "http://dvrfl05.bozztv.com/gin-euronewsgeorgia/index.m3u8" }];
       streams["1tv"] = [{ title: "1TV Live", url: "https://tv.cdn.xsg.ge/gpb-1tv/index.m3u8" }]; // ID-სთან შესაბამისობა "1tv"
-      streams.silkuniversal = [{ title: "Silk Universal Live", url: "http://dvrfl05.bozztv.com/gin-silkuniversal/index.m3u8" }];
 
       if (streams[id]) {
         console.log(`Returning streams for ${id}: ${JSON.stringify(streams[id])}`);
