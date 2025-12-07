@@ -9,10 +9,55 @@ const manifest = {
   catalogs: [
     { type: "tv", id: "geo-tve", name: "ქართული Live TV" }
   ],
-  resources: ["catalog", "stream"]
+  resources: ["catalog", "stream", "meta"]
 };
 
 const builder = new addonBuilder(manifest);
+
+const metas = [
+  {
+    id: "formula",
+    name: "Formula TV",
+    type: "tv",
+    poster: "https://i.imgur.com/fsqBn8G.png", // Formula TV-ის ლოგო
+    posterShape: "landscape"
+  },
+  {
+    id: "pirveli",
+    name: "TV Pirveli",
+    type: "tv",
+    poster: "https://i.imgur.com/cGHsM1x.png", // TV Pirveli-ის ლოგო
+    posterShape: "landscape"
+  },
+  {
+    id: "kavkasia",
+    name: "Kavkasia TV",
+    type: "tv",
+    poster: "https://i.imgur.com/Z5b7w7K.png", // Kavkasia TV-ის ლოგო
+    posterShape: "landscape"
+  },
+  {
+    id: "euronewsgeorgia",
+    name: "Euronews Georgia",
+    type: "tv",
+    poster: "https://i.imgur.com/VNJ4soR.png", // Euronews Georgia-ის ლოგო
+    posterShape: "landscape"
+  },
+  {
+    id: "1tv", // ID შეცვლილია "1TV"-დან "1tv"-ზე, რათა მცირე ასოებით იყოს
+    name: "1TV",
+    type: "tv",
+    poster: "https://i.imgur.com/FSkYLPK.png", // 1TV-ის ლოგო
+    posterShape: "landscape"
+  },
+  {
+    id: "silkuniversal",
+    name: "Silk Universal",
+    type: "tv",
+    poster: "https://i.imgur.com/z0XHsPE.png", // Silk Universal-ის ლოგო
+    posterShape: "landscape"
+  }
+];
 
 // ✅ Catalog handler - კატალოგის დამმუშავებელი
 builder.defineCatalogHandler(async ({ type, id, extra }) => {
@@ -21,52 +66,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
   try {
     if (type === "tv" && id === "geo-tve") {
       console.log("Matched catalog handler for geo-tve");
-      return Promise.resolve({
-        metas: [
-          {
-            id: "formula",
-            name: "Formula TV",
-            type: "tv",
-            poster: "https://i.imgur.com/fsqBn8G.png", // Formula TV-ის ლოგო
-            posterShape: "landscape"
-          },
-          {
-            id: "pirveli",
-            name: "TV Pirveli",
-            type: "tv",
-            poster: "https://i.imgur.com/cGHsM1x.png", // TV Pirveli-ის ლოგო
-            posterShape: "landscape"
-          },
-          {
-            id: "kavkasia",
-            name: "Kavkasia TV",
-            type: "tv",
-            poster: "https://i.imgur.com/Z5b7w7K.png", // Kavkasia TV-ის ლოგო
-            posterShape: "landscape"
-          },
-          {
-            id: "euronewsgeorgia",
-            name: "Euronews Georgia",
-            type: "tv",
-            poster: "https://i.imgur.com/VNJ4soR.png", // Euronews Georgia-ის ლოგო
-            posterShape: "landscape"
-          },
-          {
-            id: "1tv", // ID შეცვლილია "1TV"-დან "1tv"-ზე, რათა მცირე ასოებით იყოს
-            name: "1TV",
-            type: "tv",
-            poster: "https://i.imgur.com/FSkYLPK.png", // 1TV-ის ლოგო
-            posterShape: "landscape"
-          },
-          {
-            id: "silkuniversal",
-            name: "Silk Universal",
-            type: "tv",
-            poster: "https://i.imgur.com/z0XHsPE.png", // Silk Universal-ის ლოგო
-            posterShape: "landscape"
-          }
-        ]
-      });
+      return Promise.resolve({ metas });
     }
 
     console.log("No specific catalog handler matched, returning empty metas.");
@@ -75,6 +75,26 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
     console.error("Error in defineCatalogHandler:", error);
     return Promise.resolve({ metas: [] });
   }
+});
+
+builder.defineMetaHandler(async ({ id, type }) => {
+    console.log(`Received meta request for id=${id}, type=${type}`);
+
+    try {
+        if (type === 'tv') {
+            const meta = metas.find(meta => meta.id === id);
+            if (meta) {
+                console.log(`Returning meta for ${id}: ${JSON.stringify(meta)}`);
+                return Promise.resolve({ meta });
+            }
+        }
+
+        console.log(`No meta found for id=${id}, type=${type}`);
+        return Promise.resolve({ meta: null });
+    } catch (error) {
+        console.error("Error in defineMetaHandler:", error);
+        return Promise.resolve({ meta: null });
+    }
 });
 
 // ✅ Stream handler - სტრიმის დამმუშავებელი
