@@ -27,14 +27,14 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
             id: "formula",
             name: "Formula TV",
             type: "tv",
-            poster: "https://i.imgur.com/fsqBn8G.png", // Formula TV-ის ლოგო
+            poster: "https://i.postimg.cc/bwb9v94m/formula.png", // Formula TV-ის ლოგო
             posterShape: "landscape"
           },
           {
             id: "pirveli",
             name: "TV Pirveli",
             type: "tv",
-            poster: "https://i.imgur.com/cGHsM1x.png", // TV Pirveli-ის ლოგო
+            poster: "https://i.postimg.cc/4yRNDqjv/tvpirveli.png", // TV Pirveli-ის ლოგო
             posterShape: "landscape"
           },
           {
@@ -86,7 +86,7 @@ builder.defineStreamHandler(async ({ id, type }) => { // type პარამე
 
     // TV არხების სტრიმები
     if (type === "tv") { // დარწმუნება, რომ TV ტიპის მოთხოვნაა
-      streams.formula = [{ title: "Formula TV Live", url: "https://tv.cdn.xsg.ge/c4635/TVFormula/index.m3u8" }];
+      streams.formula = [{ title: "Formula TV Live", url: "https://tv.cdn.xsg.ge/c4635/TVFormula/playlist.m3u8" }];
       streams.pirveli = [{ title: "TV Pirveli Live", url: "http://dvrfl05.bozztv.com/gin-tvpirveli/index.m3u8" }];
       streams.kavkasia = [{ title: "Kavkasia TV Live", url: "http://dvrfl05.bozztv.com/gin-kavkasia/index.m3u8" }];
       streams.euronewsgeorgia = [{ title: "Euronews Georgia Live", url: "http://dvrfl05.bozztv.com/gin-euronewsgeorgia/index.m3u8" }];
